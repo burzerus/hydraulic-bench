@@ -1,0 +1,21 @@
+# IntelliJ IDEA / Kotlin / Gradle
+.idea/
+*.iml
+.gradle/
+.kotlin/
+**/build/
+local.properties
+
+# PlatformIO / VS Code
+.pio/
+.vscode/
+*.code-workspace
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Measurements and local configuration
+*.xlsx
+*.cfg
+
