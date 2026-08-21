@@ -96,7 +96,23 @@ fun SensorDesktopApp(controller: SensorController) {
                 .focusRequester(keyboardFocus)
                 .focusable()
                 .onPreviewKeyEvent { event ->
-                    if (dialog != null || event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                    if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+
+                    if (event.key == Key.S) {
+                        return@onPreviewKeyEvent when (dialog) {
+                            null -> {
+                                dialog = ToolDialog.SETTINGS
+                                true
+                            }
+                            ToolDialog.SETTINGS -> {
+                                dialog = null
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+
+                    if (dialog != null) return@onPreviewKeyEvent false
                     when (event.key) {
                         Key.DirectionDown -> {
                             scope.launch {
